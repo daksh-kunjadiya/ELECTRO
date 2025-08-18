@@ -21,7 +21,6 @@ export default function AuthSidebar({ isOpen, onClose }) {
       <div
         className="absolute inset-0 transition-opacity duration-500"
         onClick={onClose}
-        style={{ backgroundColor: "rgba(0, 0, 0, 0.2)" }} // light transparent black
       ></div>
 
       {/* Sidebar */}

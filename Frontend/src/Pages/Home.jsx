@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 import Topbar from "../components/Topbar";
 import Header from "../components/Header";
-import Hero from "../components/Herosection";
-import ShopCard from "../components/Shopcard";
-import SpecialOffer from "../components/Specialoffer";
 import AuthSidebar from "../components/AuthSidebar";
-import ProductGrid from "../components/Productgrid";
-import Product from "../components/Product";
 import Bestsellers from "../components/BestSeller";
 import Footer from "../components/Footer";
+import HeroSection from "../components/Herosection";
+import DealsSection from "../components/Shopcard";
+import SpecialOfferCard from "../components/Specialoffer";
+import ProductCard from "../components/ProductCard";
 
 const Home = () => {
   const [isAuthOpen, setAuthOpen] = useState(false);
@@ -22,26 +21,29 @@ const Home = () => {
   };
 
   return (
-    <main className="container">
+    <main className="container mx-auto">
       <div>
         <Topbar onAuthOpen={handleAuthOpen} />
         <Header />
-        <Hero />
-        <div className="flex">
-          <ShopCard />
-          <ShopCard />
-          <ShopCard />
-          <ShopCard />
-        </div>
-        <div className="flex space-x-6">
-          <SpecialOffer />
-          <ProductGrid />
-        </div>
-        <div className="min-h-screen mt-20">
-          <Product />
+        <HeroSection />
+        <DealsSection />
+        <div className="flex space-x-6 mx-5">
+          <SpecialOfferCard />
+          <div className="grid grid-cols-4 gap-6 ">
+            <ProductCard />
+            <ProductCard />
+            <ProductCard />
+            <ProductCard />
+            <ProductCard />
+            <ProductCard />
+            <ProductCard />
+            <ProductCard />
+          </div>
         </div>
         <Bestsellers />
-       <div className="mt-10"> <Footer/></div>
+        <div className="mt-10">
+          <Footer />
+        </div>
         <AuthSidebar isOpen={isAuthOpen} onClose={handleAuthClose} />
       </div>
     </main>
